@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Santhoshini S — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ── RESET & ROOT ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1a2e4a;--blue:#2563eb;--blue2:#3b82f6;--blue-light:#dbeafe;
+  --grey-bg:#f0f4f8;--grey-mid:#e2e8f0;--grey-text:#64748b;
+  --white:#fff;--shadow:0 8px 32px rgba(26,46,74,.13);--radius:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--grey-bg);color:#1e293b;line-height:1.7;overflow-x:hidden}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ── PAGE FADE IN ── */
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+body{animation:pageFade .6s ease forwards}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--navy);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:62px;
+  box-shadow:0 2px 16px rgba(0,0,0,.28);
+}
+nav .brand{
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:1.15rem;
+  color:var(--white);letter-spacing:.4px;
+  display:flex;align-items:center;gap:.5rem;
+}
+nav .brand span{color:#60a5fa}
+nav ul{list-style:none;display:flex;gap:1.5rem}
+nav ul a{color:#cbd5e1;text-decoration:none;font-size:.87rem;font-weight:500;
+  position:relative;padding-bottom:2px;transition:color .2s}
+nav ul a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;
+  background:#60a5fa;transition:width .25s}
+nav ul a:hover{color:var(--white)}
+nav ul a:hover::after{width:100%}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:23px;height:2px;background:var(--white);margin:5px 0;transition:all .3s}
+
+/* ── WRAPPER ── */
+.wrapper{max-width:920px;margin:2.5rem auto 4rem;padding:0 1.2rem;display:flex;flex-direction:column;gap:2rem}
+
+/* ── CARD ── */
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:2.4rem 2.8rem}
+
+/* ── SECTION TITLE ── */
+.section-title{
+  font-family:'Poppins',sans-serif;font-size:1.22rem;font-weight:700;color:var(--navy);
+  display:flex;align-items:center;gap:.6rem;
+  margin-bottom:1.5rem;padding-bottom:.65rem;
+  border-bottom:2px solid var(--blue-light);
+}
+.section-title i{color:var(--blue);font-size:1.05rem}
+
+/* ── HEADER CARD ── */
+.header-card{
+  background:linear-gradient(135deg,#1a2e4a 0%,#1e3a5f 60%,#1e4080 100%);
+  color:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:3rem 2.8rem 2.6rem;
+  display:flex;align-items:center;gap:2.4rem;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.header-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:260px;height:260px;border-radius:50%;
+  background:rgba(96,165,250,.08);
+}
+.header-card::after{
+  content:'';position:absolute;bottom:-80px;left:30%;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(37,99,235,.07);
+}
+.avatar{
+  width:108px;height:108px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),#60a5fa);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:2.5rem;font-weight:800;color:var(--white);
+  flex-shrink:0;border:3px solid rgba(255,255,255,.3);
+  box-shadow:0 4px 20px rgba(37,99,235,.4);
+  position:relative;z-index:1;
+  animation:avatarPop .8s cubic-bezier(.34,1.56,.64,1) .3s both;
+}
+@keyframes avatarPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.header-info{position:relative;z-index:1}
+.header-info h1{
+  font-family:'Poppins',sans-serif;font-size:2.1rem;font-weight:800;letter-spacing:.2px;
+  animation:slideRight .7s ease .4s both;
+}
+@keyframes slideRight{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.header-info .tagline{
+  font-size:.95rem;color:#93c5fd;margin-top:.25rem;font-weight:500;
+  animation:slideRight .7s ease .55s both;
+}
+.contact-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;animation:slideRight .7s ease .7s both}
+.chip{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  border-radius:50px;padding:.3rem .9rem;
+  font-size:.81rem;color:#e2e8f0;text-decoration:none;
+  transition:background .2s,transform .2s;
+}
+.chip:hover{background:rgba(255,255,255,.22);color:var(--white);transform:translateY(-2px)}
+.chip i{font-size:.76rem;color:#93c5fd}
+
+/* ── OBJECTIVE ── */
+.objective-text{
+  font-size:.97rem;color:#334155;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);
+  border-left:4px solid var(--blue);border-radius:0 10px 10px 0;
+  padding:1.1rem 1.3rem;line-height:1.85;
+}
+
+/* ── EDUCATION TABLE ── */
+.edu-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.edu-table thead tr{background:var(--navy);color:var(--white)}
+.edu-table thead th{padding:.8rem 1rem;text-align:left;font-weight:600;font-size:.84rem;letter-spacing:.3px}
+.edu-table thead th:first-child{border-radius:8px 0 0 0}
+.edu-table thead th:last-child{border-radius:0 8px 0 0}
+.edu-table tbody tr{border-bottom:1px solid var(--grey-mid);transition:background .2s,transform .2s}
+.edu-table tbody tr:hover{background:var(--blue-light)}
+.edu-table tbody td{padding:.8rem 1rem;color:#334155}
+.edu-table tbody td:first-child{font-weight:600;color:var(--navy)}
+.badge{
+  display:inline-block;background:var(--blue-light);color:var(--blue);
+  border-radius:50px;padding:.15rem .7rem;font-size:.78rem;font-weight:700;
+}
+
+/* ── SKILLS ── */
+.skills-list{display:flex;flex-direction:column;gap:1rem}
+.skill-item{}
+.skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}
+.skill-name{display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:600;color:var(--navy)}
+.skill-name i{color:var(--blue);font-size:.95rem;width:18px;text-align:center}
+.skill-pct{font-size:.82rem;font-weight:700;color:var(--blue)}
+.bar-track{background:var(--grey-mid);border-radius:50px;height:9px;overflow:hidden}
+.bar-fill{
+  height:100%;border-radius:50px;width:0;
+  background:linear-gradient(90deg,var(--blue),#60a5fa);
+  transition:width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── PROJECTS ── */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem}
+.project-card{
+  border:1px solid var(--grey-mid);border-radius:12px;padding:1.5rem 1.4rem;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;
+  position:relative;overflow:hidden;cursor:default;
+}
+.project-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--blue),#60a5fa,#a78bfa);
+}
+.project-card:hover{
+  transform:scale(1.04) translateY(-4px);
+  box-shadow:0 16px 40px rgba(37,99,235,.18);
+  border-color:#bfdbfe;
+}
+.project-card h3{
+  font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);
+  margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;
+}
+.project-card p{font-size:.85rem;color:var(--grey-text);line-height:1.65}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.tag{
+  background:var(--blue-light);color:var(--blue);
+  border-radius:50px;padding:.15rem .65rem;font-size:.74rem;font-weight:700;
+  transition:background .2s,color .2s;
+}
+.project-card:hover .tag{background:var(--blue);color:var(--white)}
+
+/* ── CONTACT FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.form-group{display:flex;flex-direction:column;gap:.4rem}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:.83rem;font-weight:600;color:var(--navy)}
+.form-group input,.form-group textarea{
+  border:1.5px solid var(--grey-mid);border-radius:9px;
+  padding:.7rem 1rem;font-family:'Inter',sans-serif;font-size:.9rem;color:#1e293b;
+  background:var(--grey-bg);outline:none;resize:vertical;
+  transition:border-color .25s,box-shadow .25s,background .25s,transform .2s;
+}
+.form-group input:focus,.form-group textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 4px rgba(37,99,235,.12);
+  background:var(--white);
+  transform:translateY(-1px);
+}
+.btn-submit{
+  margin-top:.6rem;display:inline-flex;align-items:center;gap:.55rem;
+  background:linear-gradient(135deg,var(--blue),#1d4ed8);
+  color:var(--white);border:none;border-radius:9px;
+  padding:.8rem 2.2rem;font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;
+  cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s;
+  box-shadow:0 4px 14px rgba(37,99,235,.35);
+}
+.btn-submit:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(37,99,235,.45);filter:brightness(1.08)}
+.btn-submit:active{transform:translateY(0)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:1.6rem;font-size:.82rem;color:var(--grey-text)}
+footer a{color:var(--blue);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  background:var(--navy);color:var(--white);
+  padding:.8rem 1.4rem;border-radius:10px;font-size:.88rem;font-weight:500;
+  display:flex;align-items:center;gap:.6rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+  transform:translateY(80px);opacity:0;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .4s;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast i{color:#4ade80}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  nav ul{display:none;flex-direction:column;position:absolute;top:62px;left:0;right:0;
+    background:var(--navy);padding:1rem 2rem 1.5rem;gap:1rem;z-index:199}
+  nav ul.open{display:flex}
+  .hamburger{display:block}
+  .header-card{flex-direction:column;text-align:center;padding:2.2rem 1.6rem}
+  .contact-chips{justify-content:center}
+  .card{padding:1.6rem 1.4rem}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:1}
+  .edu-table{font-size:.78rem}
+  .edu-table thead th,.edu-table tbody td{padding:.6rem .65rem}
+  .header-info h1{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand"><i class="fa-solid fa-code" style="color:#60a5fa"></i> <span>Santhoshini</span> S</div>
+  <ul id="navMenu">
+    <a href="#objective"><li>Objective</li></a>
+    <a href="#education"><li>Education</li></a>
+    <a href="#skills"><li>Skills</li></a>
+    <a href="#projects"><li>Projects</li></a>
+    <a href="#contact"><li>Contact</li></a>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header-card reveal">
+    <div class="avatar">SS</div>
+    <div class="header-info">
+      <h1>Santhoshini S</h1>
+      <div class="tagline">B.E. Computer Science &amp; Engineering &nbsp;&middot;&nbsp; Aspiring Software Developer</div>
+      <div class="contact-chips">
+        <a class="chip" href="mailto:santhoshini@email.com"><i class="fa-solid fa-envelope"></i> santhoshini@email.com</a>
+        <a class="chip" href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a>
+        <a class="chip" href="https://linkedin.com" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+        <a class="chip" href="https://github.com" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        <span class="chip"><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJECTIVE -->
+  <div class="card reveal" id="objective">
+    <div class="section-title"><i class="fa-solid fa-bullseye"></i> Objective</div>
+    <p class="objective-text">
+      A motivated and detail-oriented Computer Science student seeking an opportunity to apply my
+      technical skills and problem-solving abilities in a dynamic environment. I am passionate about
+      building efficient software solutions, continuously learning emerging technologies, and
+      contributing meaningfully to innovative projects that create real-world impact.
+    </p>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="card reveal" id="education">
+    <div class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</div>
+    <div style="overflow-x:auto">
+      <table class="edu-table">
+        <thead>
+          <tr><th>Qualification</th><th>Institution</th><th>Board / University</th><th>Year</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>B.E. Computer Science</td><td>ABC Engineering College, Chennai</td><td>Anna University</td><td>2022 &ndash; 2026</td><td><span class="badge">8.4 CGPA</span></td></tr>
+          <tr><td>HSC (Class XII)</td><td>XYZ Higher Secondary School</td><td>Tamil Nadu State Board</td><td>2022</td><td><span class="badge">92.4%</span></td></tr>
+          <tr><td>SSLC (Class X)</td><td>XYZ Higher Secondary School</td><td>Tamil Nadu State Board</td><td>2020</td><td><span class="badge">95.8%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="card reveal" id="skills">
+    <div class="section-title"><i class="fa-solid fa-code"></i> Technical Skills</div>
+    <div class="skills-list">
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-brands fa-python"></i>Python</span><span class="skill-pct">90%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-brands fa-java"></i>Java</span><span class="skill-pct">82%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="82"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-c"></i>C / C++</span><span class="skill-pct">78%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="78"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-brands fa-js"></i>JavaScript</span><span class="skill-pct">85%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-brands fa-react"></i>React</span><span class="skill-pct">75%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-brands fa-node-js"></i>Node.js</span><span class="skill-pct">72%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="72"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-database"></i>MySQL</span><span class="skill-pct">80%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-brands fa-git-alt"></i>Git &amp; GitHub</span><span class="skill-pct">88%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-solid fa-brain"></i>DSA</span><span class="skill-pct">76%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="76"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-header"><span class="skill-name"><i class="fa-brands fa-docker"></i>Docker</span><span class="skill-pct">65%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="65"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="card reveal" id="projects">
+    <div class="section-title"><i class="fa-solid fa-diagram-project"></i> Projects</div>
+    <div class="projects-grid">
+      <div class="project-card reveal-left">
+        <h3>&#x1F6D2; E-Commerce Web App</h3>
+        <p>Full-stack shopping platform with user auth, product catalog, cart management, and real-time order tracking.</p>
+        <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">JWT</span></div>
+      </div>
+      <div class="project-card reveal">
+        <h3>&#x1F916; Chatbot using NLP</h3>
+        <p>Intelligent chatbot built with Python and NLTK that answers FAQs using intent classification and pattern matching.</p>
+        <div class="project-tags"><span class="tag">Python</span><span class="tag">NLTK</span><span class="tag">Flask</span></div>
+      </div>
+      <div class="project-card reveal">
+        <h3>&#x1F4CA; Student Result Portal</h3>
+        <p>Web portal for students to view results, download mark sheets, and track academic performance semester-wise.</p>
+        <div class="project-tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span></div>
+      </div>
+      <div class="project-card reveal-right">
+        <h3>&#x1F326; Weather Dashboard</h3>
+        <p>Responsive weather app fetching real-time data from OpenWeatherMap API with dynamic animated UI.</p>
+        <div class="project-tags"><span class="tag">JavaScript</span><span class="tag">REST API</span><span class="tag">CSS3</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card reveal" id="contact">
+    <div class="section-title"><i class="fa-solid fa-paper-plane"></i> Get In Touch</div>
+    <form id="contactForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fname">Your Name</label>
+          <input type="text" id="fname" placeholder="John Doe" required/>
+        </div>
+        <div class="form-group">
+          <label for="femail">Email Address</label>
+          <input type="email" id="femail" placeholder="john@example.com" required/>
+        </div>
+        <div class="form-group full">
+          <label for="fsubject">Subject</label>
+          <input type="text" id="fsubject" placeholder="Internship Opportunity / Collaboration"/>
+        </div>
+        <div class="form-group full">
+          <label for="fmessage">Message</label>
+          <textarea id="fmessage" rows="5" placeholder="Write your message here..." required></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+    </form>
+  </div>
+
+</div>
+
+<footer>
+  <p>Designed &amp; built by <strong>Santhoshini S</strong> &nbsp;&middot;&nbsp; 2026 &nbsp;&middot;&nbsp;
+    <a href="mailto:santhoshini@email.com">santhoshini@email.com</a></p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> Message sent successfully!</div>
+
+<script>
+// ── Mobile nav ──
+const hamburger = document.getElementById('hamburger');
+const navMenu   = document.getElementById('navMenu');
+hamburger.addEventListener('click', () => navMenu.classList.toggle('open'));
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+// ── Scroll reveal ──
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer  = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate skill bars when skills section enters view
+      if (entry.target.id === 'skills' || entry.target.closest('#skills')) {
+        animateBars();
+      }
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── Skill bar animation ──
+let barsAnimated = false;
+function animateBars() {
+  if (barsAnimated) return;
+  barsAnimated = true;
+  document.querySelectorAll('.bar-fill').forEach((bar, i) => {
+    setTimeout(() => {
+      bar.style.width = bar.dataset.width + '%';
+    }, i * 100);
+  });
+}
+
+// Also trigger bars if skills card is already visible on load
+window.addEventListener('load', () => {
+  const skillsCard = document.getElementById('skills');
+  const rect = skillsCard.getBoundingClientRect();
+  if (rect.top < window.innerHeight) animateBars();
+});
+
+// ── Contact form ──
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.btn-submit');
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Sent!';
+    btn.style.background = 'linear-gradient(135deg,#16a34a,#15803d)';
+    showToast();
+    setTimeout(() => {
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+      btn.style.background = '';
+      btn.disabled = false;
+      this.reset();
+    }, 3500);
+  }, 1400);
+});
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── Stagger project cards ──
+document.querySelectorAll('.project-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.1) + 's';
+});
+</script>
+</body>
+</html>
